@@ -1,0 +1,16 @@
+[project]
+name = "repo-1upat00q"
+version = "0.1.0"
+description = "A Python project with multiple modules"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
