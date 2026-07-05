@@ -4,8 +4,20 @@ import math
 
 
 def power(base: float, exponent: float) -> float:
-    """Raise base to the power of exponent."""
-    return base**exponent
+    """Raise base to the power of exponent.
+
+    Raises:
+        ValueError: If base is zero and exponent is negative.
+        OverflowError: If the result is too large to represent.
+    """
+    if base == 0 and exponent < 0:
+        raise ValueError("Cannot raise zero to a negative power")
+    try:
+        return base**exponent
+    except OverflowError:
+        raise OverflowError(
+            f"Result of {base}**{exponent} is too large to represent"
+        )
 
 
 def square_root(n: float) -> float:

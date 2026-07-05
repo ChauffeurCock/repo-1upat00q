@@ -49,7 +49,19 @@ def validate_schema(data: dict, schema: dict) -> tuple[bool, list[str]]:
 
     Returns:
         Tuple of (is_valid, list of error messages).
+
+    Raises:
+        TypeError: If data or schema is not a dict.
     """
+    if not isinstance(data, dict):
+        raise TypeError(
+            f"data must be a dict, got {type(data).__name__}"
+        )
+    if not isinstance(schema, dict):
+        raise TypeError(
+            f"schema must be a dict, got {type(schema).__name__}"
+        )
+
     errors = []
 
     for field, rules in schema.items():

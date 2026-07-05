@@ -70,24 +70,30 @@ class NotificationService:
         """Send a notification.
 
         Raises:
-            ValueError: If recipient or body is empty.
+            ValueError: If recipient, subject, or body is empty.
         """
         if not recipient:
             raise ValueError("Recipient cannot be empty")
+        if not subject:
+            raise ValueError("Notification subject cannot be empty")
         if not body:
             raise ValueError("Notification body cannot be empty")
 
-        notification = Notification(
-            recipient=recipient,
-            subject=subject,
-            body=body,
-            notification_type=notification_type,
-            priority=priority,
-            sent_at=datetime.now(),
-        )
-        self._notifications.append(notification)
-        self._sent_count += 1
-        return notification
+        try:
+            notification = Notification(
+                recipient=recipient,
+                subject=subject,
+                body=body,
+                notification_type=notification_type,
+                priority=priority,
+                sent_at=datetime.now(),
+            )
+            self._notifications.append(notification)
+            self._sent_count += 1
+            return notification
+        except Exception:
+            self._failed_count += 1
+            raise
 
     def get_notifications_for_recipient(
         self, recipient: str

@@ -25,6 +25,8 @@ class OrderItem:
 
     def __post_init__(self) -> None:
         """Validate order item data."""
+        if not self.product_name or not self.product_name.strip():
+            raise ValueError("Product name cannot be empty")
         if self.quantity < 1:
             raise ValueError("Quantity must be at least 1")
         if self.unit_price < 0:
@@ -46,6 +48,15 @@ class Order:
     status: OrderStatus = OrderStatus.PENDING
     created_at: datetime = field(default_factory=datetime.now)
     notes: str = ""
+
+    def __post_init__(self) -> None:
+        """Validate order data after initialization."""
+        if not self.order_id or not self.order_id.strip():
+            raise ValueError("Order ID cannot be empty")
+        if not self.customer_email or not self.customer_email.strip():
+            raise ValueError("Customer email cannot be empty")
+        if "@" not in self.customer_email or "." not in self.customer_email.split("@")[-1]:
+            raise ValueError(f"Invalid customer email format: {self.customer_email}")
 
     @property
     def total(self) -> float:

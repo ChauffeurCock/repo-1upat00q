@@ -15,6 +15,15 @@ class User:
     is_active: bool = True
     created_at: datetime = field(default_factory=datetime.now)
 
+    def __post_init__(self) -> None:
+        """Validate user data after initialization."""
+        if not self.username or not self.username.strip():
+            raise ValueError("Username cannot be empty")
+        if not self.email or not self.email.strip():
+            raise ValueError("Email cannot be empty")
+        if "@" not in self.email or "." not in self.email.split("@")[-1]:
+            raise ValueError(f"Invalid email format: {self.email}")
+
     @property
     def full_name(self) -> str:
         """Get the user's full name."""

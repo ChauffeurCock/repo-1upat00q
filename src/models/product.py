@@ -19,6 +19,10 @@ class Product:
 
     def __post_init__(self) -> None:
         """Validate product data after initialization."""
+        if not self.name or not self.name.strip():
+            raise ValueError("Product name cannot be empty")
+        if not self.sku or not self.sku.strip():
+            raise ValueError("Product SKU cannot be empty")
         if self.price < 0:
             raise ValueError("Price cannot be negative")
         if self.quantity < 0:

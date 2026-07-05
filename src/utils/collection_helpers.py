@@ -28,23 +28,49 @@ def chunk(lst: list, size: int) -> list[list]:
 
 
 def unique(lst: list) -> list:
-    """Return unique elements preserving order."""
+    """Return unique elements preserving order.
+
+    Raises:
+        TypeError: If any element is not hashable.
+    """
     seen = set()
     result = []
     for item in lst:
-        if item not in seen:
-            seen.add(item)
-            result.append(item)
+        try:
+            if item not in seen:
+                seen.add(item)
+                result.append(item)
+        except TypeError:
+            raise TypeError(
+                f"Cannot determine uniqueness of unhashable type "
+                f"{type(item).__name__}: {item!r}"
+            )
     return result
 
 
 def group_by(lst: list, key_func: Callable) -> dict:
-    """Group list items by the result of key_func."""
+    """Group list items by the result of key_func.
+
+    Raises:
+        TypeError: If key_func returns an unhashable value.
+        ValueError: If key_func raises for any item.
+    """
     result: dict[Any, list] = {}
     for item in lst:
-        key = key_func(item)
-        if key not in result:
-            result[key] = []
+        try:
+            key = key_func(item)
+        except Exception as e:
+            raise ValueError(
+                f"key_func raised {type(e).__name__} for item {item!r}: {e}"
+            ) from e
+        try:
+            if key not in result:
+                result[key] = []
+        except TypeError:
+            raise TypeError(
+                f"key_func returned unhashable type "
+                f"{type(key).__name__} for item {item!r}: {key!r}"
+            )
         result[key].append(item)
     return result
 
